@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutrición en la Mujer - Preconcepción, Embarazo y Lactancia</title>
+    <style>
+        :root {
+            --primary-color: #8e44ad;
+            --secondary-color: #000;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --success-color: #27ae60;
+            --info-color: #3498db;
+            --warning-color: #f39c12;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            background-color: #f5f5f5;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .main-title {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            margin-top: 0;
+            font-weight: 300;
+        }
+        
+        nav {
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            padding: 0;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        
+        nav li {
+            margin: 5px 0;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        section {
+            margin-bottom: 40px;
+            padding: 25px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1, h2, h3, h4 {
+            color: var(--primary-color);
+        }
+        
+        h2 {
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        
+        .tab-buttons {
+            display: flex;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-button {
+            cursor: pointer;
+            padding: 12px 25px;
+            background-color: #e9ecef;
+            border: none;
+            border-radius: 5px 5px 0 0;
+            margin-right: 5px;
+            font-weight: bold;
+            color: var(--dark-color);
+            transition: all 0.3s ease;
+        }
+        
+        .tab-button:hover {
+            background-color: #d1d7dc;
+        }
+        
+        .tab-button.active {
+            background-color: white;
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background-color: white;
+            border-radius: 0 8px 8px 8px;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .nutrient-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .nutrient-card {
+            background-color: var(--light-color);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+            transition: transform 0.3s ease;
+        }
+        
+        .nutrient-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nutrient-card h5 {
+            margin-top: 0;
+            color: var(--secondary-color);
+        }
+        
+        .accordion {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            cursor: pointer;
+            padding: 15px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 16px;
+            font-weight: bold;
+            margin: 5px 0;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .accordion:after {
+            content: '+';
+            font-size: 20px;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .accordion.active:after {
+            content: '-';
+        }
+        
+        .accordion:hover {
+            background-color: #e2e6ea;
+        }
+        
+        .accordion.active {
+            background-color: #d1d7dc;
+        }
+        
+        .panel {
+            padding: 0 15px;
+            background-color: white;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.2s ease-out;
+            margin-bottom: 10px;
+            border-radius: 0 0 5px 5px;
+        }
+        
+        .evaluation-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .step {
+            background-color: var(--light-color);
+            padding: 20px;
+            border-radius: 8px;
+            border-top: 4px solid var(--info-color);
+        }
+        
+        .details-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .details-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .details-panel {
+            display: none;
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid var(--info-color);
+        }
+        
+        .pes-example {
+            background-color: #f0e6f6;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .intervention-types {
+            background-color: #e8f4fc;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .smart-goals {
+            margin: 30px 0;
+        }
+        
+        .goal {
+            background-color: #eaf7ee;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid var(--success-color);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .download-btn {
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+            display: block;
+            margin: 20px auto;
+        }
+        
+        .download-btn:hover {
+            background-color: #2ecc71;
+        }
+        
+        .resource-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .resource-links a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .resource-links a:hover {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+        
+        .calculator-link {
+            display: inline-block;
+            background-color: var(--info-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin: 5px 0;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+        
+        .calculator-link:hover {
+            background-color: #2980b9;
+            text-decoration: none;
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .video-title {
+            text-align: center;
+            font-style: italic;
+            margin-top: 10px;
+            color: #555;
+        }
+        
+        .calculator-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 8px;
+            width: 80%;
+            max-width: 500px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .close-modal {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close-modal:hover {
+            color: black;
+        }
+        
+        .calculator-form {
+            margin-top: 20px;
+        }
+        
+        .calculator-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .calculator-form input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .calculator-form button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .calculator-result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            display: none;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            background-color: var(--dark-color);
+            color: white;
+            border-radius: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tab-buttons {
+                flex-direction: column;
+            }
+            
+            .tab-button {
+                border-radius: 5px;
+                margin-bottom: 5px;
+            }
+            
+            .evaluation-steps, .resource-links {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1 class="main-title">Nutrición en la Mujer</h1>
+        <h2 class="subtitle">Preconcepción, Embarazo y Lactancia</h2>
+        <p>Una guía completa para una nutrición óptima en cada etapa reproductiva</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#introduccion">Introducción</a></li>
+            <li><a href="#etapas">Etapas</a></li>
+            <li><a href="#evaluacion">Evaluación</a></li>
+            <li><a href="#diagnostico">Diagnóstico</a></li>
+            <li><a href="#intervencion">Intervención</a></li>
+            <li><a href="#monitoreo">Monitoreo</a></li>
+            <li><a href="#recursos">Recursos</a></li>
+        </ul>
+    </nav>
+
+    <section id="introduccion">
+        <h2>Introducción</h2>
+        <p>Una alimentación adecuada en cada etapa reproductiva de la mujer es fundamental para garantizar su salud, el correcto desarrollo del feto y el bienestar del recién nacido. La nutrición juega un papel clave desde los meses previos a la concepción hasta el período de lactancia.</p>
+        
+        <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/N-vmDY15MQU" allowfullscreen></iframe>
+        </div>
+        <p class="video-title">La importancia de una buena alimentación en mujeres embarazadas - UANL</p>
+        
+        <div class="quick-facts">
+            <h3>Datos clave:</h3>
+            <ul>
+                <li><strong>50% de los embarazos</strong> no son planificados, por lo que la nutrición preconcepcional es importante para todas las mujeres en edad fértil</li>
+                <li>La deficiencia de <strong>ácido fólico</strong> puede aumentar el riesgo de defectos del tubo neural en un 70%</li>
+                <li>Durante la <strong>lactancia</strong>, la mujer necesita 500 kcal adicionales por día</li>
+                <li>La <strong>anemia ferropénica</strong> afecta al 40% de las embarazadas en países en desarrollo</li>
+                <li>Una adecuada nutrición durante el embarazo reduce el riesgo de <strong>parto prematuro</strong> en un 50%</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="etapas">
+        <h2>Etapas Clave</h2>
+        
+        <div class="tab-buttons">
+            <button class="tab-button active" onclick="openTab(event, 'preconcepcion')">Preconcepción</button>
+            <button class="tab-button" onclick="openTab(event, 'embarazo')">Embarazo</button>
+            <button class="tab-button" onclick="openTab(event, 'lactancia')">Lactancia</button>
+        </div>
+        
+        <div id="preconcepcion" class="tab-content active">
+            <h3>Preconcepción</h3>
+            <h4>Importancia:</h4>
+            <ul>
+                <li>Mejora la fertilidad y prepara el cuerpo para un embarazo saludable</li>
+                <li>Reduce el riesgo de malformaciones congénitas y complicaciones gestacionales</li>
+                <li>Corrige deficiencias nutricionales (ej. ácido fólico, hierro, yodo)</li>
+                <li>Optimiza el estado de salud antes del embarazo</li>
+            </ul>
+            
+            <h4>Recomendaciones nutricionales:</h4>
+            <div class="nutrient-cards">
+                <div class="nutrient-card">
+                    <h5>Ácido fólico</h5>
+                    <p><strong>400-800 µg/día</strong></p>
+                    <p>Previene defectos del tubo neural. Fuentes: espinacas, lentejas, cereales fortificados.</p>
+                </div>
+                <div class="nutrient-card">
+                    <h5>Hierro</h5>
+                    <p><strong>18 mg/día</strong></p>
+                    <p>Previene anemia. Fuentes: carnes rojas, espinacas, legumbres (consumir con vitamina C).</p>
+                </div>
+                <div class="nutrient-card">
+                    <h5>Yodo</h5>
+                    <p><strong>150 µg/día</strong></p>
+                    <p>Esencial para desarrollo cerebral fetal. Fuentes: pescados, sal yodada, lácteos.</p>
+                </div>
+                <div class="nutrient-card">
+                    <h5>Vitamina D</h5>
+                    <p><strong>600 UI/día</strong></p>
+                    <p>Mejora absorción de calcio. Fuentes: exposición solar, pescados grasos, huevos.</p>
+                </div>
+            </div>
+            
+            <button class="accordion">Cribado en preconcepción</button>
+            <div class="panel">
+                <p><strong>Instrumentos:</strong></p>
+                <ul>
+                    <li>Cuestionarios de hábitos alimentarios (ej. Food Frequency Questionnaire - FFQ)</li>
+                    <li>Análisis de niveles séricos (ferritina, folato, vitamina B12)</li>
+                    <li>Evaluación de IMC: Sobrepeso/obesidad o bajo peso pueden afectar la fertilidad</li>
+                    <li>Historial médico para identificar condiciones que afecten la absorción de nutrientes</li>
+                </ul>
+            </div>
+            
+            <button class="accordion">Recomendaciones generales</button>
+            <div class="panel">
+                <ul>
+                    <li>Iniciar suplementación con ácido fólico al menos 3 meses antes de la concepción</li>
+                    <li>Lograr peso saludable (IMC 18.5-24.9) antes del embarazo</li>
+                    <li>Evitar alcohol, tabaco y limitar cafeína a menos de 200 mg/día</li>
+                    <li>Realizar actividad física regular (150 minutos/semana de intensidad moderada)</li>
+                    <li>Controlar condiciones crónicas (diabetes, hipertensión, hipotiroidismo)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div id="embarazo" class="tab-content">
+            <h3>Embarazo</h3>
+            <h4>Importancia:</h4>
+            <ul>
+                <li>El desarrollo fetal depende directamente de los nutrientes maternos</li>
+                <li>Una dieta equilibrada previene complicaciones como diabetes gestacional, preeclampsia y parto prematuro</li>
+                <li>Apoya el crecimiento y desarrollo óptimo del bebé</li>
+                <li>Mantiene la salud y bienestar de la madre</li>
+            </ul>
+            
+            <h4>Recomendaciones nutricionales:</h4>
+            <div class="nutrient-cards">
+                <div class="nutrient-card">
+                    <h5>Energía</h5>
+                    <p><strong>+340 kcal/día (2º trimestre)</strong><br><strong>+450 kcal/día (3º trimestre)</strong></p>
+                    <p>Aumento calórico progresivo. Fuentes: granos enteros, frutas, lácteos.</p>
+                </div>
+                <div class="nutrient-card">
+                    <h5>Proteínas</h5>
+                    <p><strong>1.1 g/kg/día</strong></p>
+                    <p>Para crecimiento fetal. Fuentes: carnes magras, huevos, legumbres, lácteos.</p>
+                </div>
+                <div class="nutrient-card">
+                    <h5>Hierro</h5>
+                    <p><strong>27 mg/día</strong></p>
+                    <p>Previene anemia. Fuentes: carnes rojas, espinacas + vitamina C.</p>
+                </div>
+                <div class="nutrient-card">
+                    <h5>Calcio</h5>
+                    <p><strong>1000-1300 mg/día</strong></p>
+                    <p>Para formación ósea fetal. Fuentes: lácteos, almendras, brócoli.</p>
+                </div>
+                <div class="nutrient-card">
+                    <h5>DHA</h5>
+                    <p><strong>200-300 mg/día</strong></p>
+                    <p>Desarrollo cerebral y visual. Fuentes: salmón, sardinas, nueces.</p>
+                </div>
+                <div class="nutrient-card">
+                    <h5>Fibra</h5>
+                    <p><strong>28 g/día</strong></p>
+                    <p>Previene estreñimiento. Fuentes: frutas, verduras, granos integrales.</p>
+                </div>
+            </div>
+            
+            <button class="accordion">Cribado en el embarazo</button>
+            <div class="panel">
+                <p><strong>Instrumentos:</strong></p>
+                <ul>
+                    <li>24-hour dietary recall para evaluar ingesta actual</li>
+                    <li>Escala de Edimburgo (depresión posparto, que afecta hábitos alimentarios)</li>
+                    <li>Pruebas de glucosa (cribado de diabetes gestacional a las 24-28 semanas)</li>
+                    <li>Hemograma completo (anemia ferropénica)</li>
+                    <li>Control de presión arterial y aumento de peso</li>
+                    <li>Evaluación de síntomas digestivos (náuseas, acidez, estreñimiento)</li>
+                </ul>
+            </div>
+            
+            <button class="accordion">Recomendaciones generales</button>
+            <div class="panel">
+                <ul>
+                    <li>Distribuir la alimentación en 5-6 comidas pequeñas al día</li>
+                    <li>Mantener hidratación adecuada (2-2.5 L/día)</li>
+                    <li>Evitar pescados con alto contenido de mercurio (pez espada, tiburón)</li>
+                    <li>Cocinar completamente carnes y evitar lácteos no pasteurizados</li>
+                    <li>Realizar actividad física moderada (caminar, natación, yoga prenatal)</li>
+                    <li>Manejar náuseas con jengibre, galletas secas y comidas frías</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div id="lactancia" class="tab-content">
+            <h3>Lactancia</h3>
+            <h4>Importancia:</h4>
+            <ul>
+                <li>La leche materna proporciona todos los nutrientes necesarios para el lactante</li>
+                <li>La madre requiere un mayor aporte energético y de micronutrientes para mantener su salud y la producción de leche</li>
+                <li>Favorece la recuperación postparto de la madre</li>
+                <li>Reduce el riesgo de enfermedades crónicas en el bebé</li>
+            </ul>
+            
+            <h4>Recomendaciones nutricionales:</h4>
+            <div class="nutrient-cards">
+                <div class="nutrient-card">
+                    <h5>Energía</h5>
+                    <p><strong>+500 kcal/día</strong></p>
+                    <p>Respecto a necesidades basales. Fuentes: alimentos nutritivos y densos.</p>
+                </div>
+                <div class="nutrient-card">
+                    <h5>Hidratación</h5>
+                    <p><strong>3L de agua/día</strong></p>
+                    <p>La deshidratación reduce la producción de leche. Incluir infusiones, caldos.</p>
+                </div>
+                <div class="nutrient-card">
+                    <h5>Proteínas</h5>
+                    <p><strong>1.3 g/kg/día</strong></p>
+                    <p>Para producción de leche. Fuentes: carnes magras, huevos, legumbres.</p>
+                </div>
+                <div class="nutrient-card">
+                    <h5>Vitamina A</h5>
+                    <p><strong>1300 µg/día</strong></p>
+                    <p>Clave para desarrollo del bebé. Fuentes: zanahoria, espinacas, huevos.</p>
+                </div>
+                <div class="nutrient-card">
+                    <h5>Yodo</h5>
+                    <p><strong>290 µg/día</strong></p>
+                    <p>Para desarrollo neurológico. Fuentes: pescados, sal yodada, lácteos.</p>
+                </div>
+                <div class="nutrient-card">
+                    <h5>DHA</h5>
+                    <p><strong>200-300 mg/día</strong></p>
+                    <p>Importante para neurodesarrollo. Fuentes: salmón, sardinas, suplementos.</p>
+                </div>
+            </div>
+            
+            <button class="accordion">Cribado en lactancia</button>
+            <div class="panel">
+                <p><strong>Instrumentos:</strong></p>
+                <ul>
+                    <li>Breastfeeding Self-Efficacy Scale (BSES): Evalúa confianza en la lactancia</li>
+                    <li>Encuestas de frecuencia alimentaria para detectar deficiencias</li>
+                    <li>Análisis de vitamina D y B12 en madres vegetarianas/veganas</li>
+                    <li>Evaluación del estado de hidratación</li>
+                    <li>Control de peso posparto</li>
+                    <li>Evaluación de síntomas de deficiencias (fatiga, debilidad, cambios en piel/cabello)</li>
+                </ul>
+            </div>
+            
+            <button class="accordion">Recomendaciones generales</button>
+            <div class="panel">
+                <ul>
+                    <li>Mantener una dieta variada y equilibrada para asegurar calidad de la leche</li>
+                    <li>Evitar alcohol (si se consume, esperar 2-3 horas por bebida estándar antes de amamantar)</li>
+                    <li>Limitar cafeína a menos de 300 mg/día (puede afectar al bebé)</li>
+                    <li>Introducir alimentos potencialmente alergénicos (maní, huevo, pescado) de forma gradual</li>
+                    <li>Atender a señales de hambre y sed aumentadas</li>
+                    <li>Buscar apoyo profesional ante dificultades con la lactancia</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="evaluacion">
+        <h2>Evaluación Nutricional</h2>
+        <p>Una evaluación nutricional completa en la mujer durante las etapas reproductivas debe incluir los siguientes 5 componentes clave, utilizando herramientas validadas y adaptándose a cada fase (preconcepción, embarazo, lactancia) para optimizar resultados materno-infantiles.</p>
+        
+        <div class="evaluation-steps">
+            <div class="step">
+                <h3>1. Evaluación Antropométrica</h3>
+                <p><strong>Objetivo:</strong> Monitorear el estado nutricional a través de mediciones corporales.</p>
+                <p><strong>Métodos:</strong></p>
+                <ul>
+                    <li><strong>Preconcepción:</strong> IMC, circunferencia de cintura (riesgo metabólico si ≥80 cm)</li>
+                    <li><strong>Embarazo:</strong> Aumento de peso según IMC preconcepcional (IOM 2009)</li>
+                    <li><strong>Lactancia:</strong> Evaluación de retención de peso posparto</li>
+                </ul>
+                <button class="details-btn" onclick="showDetails('antropometrica')">Ver detalles</button>
+            </div>
+            
+            <div class="step">
+                <h3>2. Evaluación Bioquímica</h3>
+                <p><strong>Objetivo:</strong> Identificar deficiencias o excesos de nutrientes mediante análisis clínicos.</p>
+                <p><strong>Marcadores clave:</strong></p>
+                <ul>
+                    <li><strong>Preconcepción:</strong> Hemoglobina, ferritina, ácido fólico, vitamina B12, D</li>
+                    <li><strong>Embarazo:</strong> Hemograma, glicemia, albúmina, perfil tiroideo</li>
+                    <li><strong>Lactancia:</strong> Vitamina D, calcio, hierro</li>
+                </ul>
+                <button class="details-btn" onclick="showDetails('bioquimica')">Ver detalles</button>
+            </div>
+            
+            <div class="step">
+                <h3>3. Evaluación Clínica</h3>
+                <p><strong>Objetivo:</strong> Detectar signos clínicos de malnutrición o complicaciones.</p>
+                <p><strong>Hallazgos por etapa:</strong></p>
+                <ul>
+                    <li><strong>Preconcepción:</strong> Cabello quebradizo, uñas frágiles, fatiga</li>
+                    <li><strong>Embarazo:</strong> Edema, hiperpigmentación, calambres</li>
+                    <li><strong>Lactancia:</strong> Mastitis, pérdida excesiva de peso</li>
+                </ul>
+                <button class="details-btn" onclick="showDetails('clinica')">Ver detalles</button>
+            </div>
+            
+            <div class="step">
+                <h3>4. Evaluación Dietética</h3>
+                <p><strong>Objetivo:</strong> Analizar la ingesta de nutrientes críticos.</p>
+                <p><strong>Métodos validados:</strong></p>
+                <ul>
+                    <li>Recordatorio 24h (patrón actual)</li>
+                    <li>Cuestionario de Frecuencia de Consumo (hábitos)</li>
+                    <li>Registro alimentario de 3 días (evaluación detallada)</li>
+                </ul>
+                <button class="details-btn" onclick="showDetails('dietetica')">Ver detalles</button>
+            </div>
+            
+            <div class="step">
+                <h3>5. Evaluación del Estilo de Vida</h3>
+                <p><strong>Objetivo:</strong> Identificar barreras para una nutrición adecuada.</p>
+                <p><strong>Aspectos clave:</strong></p>
+                <ul>
+                    <li>Consumo de alcohol/tabaco</li>
+                    <li>Actividad física</li>
+                    <li>Soporte social</li>
+                    <li>Depresión posparto</li>
+                </ul>
+                <button class="details-btn" onclick="showDetails('estilo-vida')">Ver detalles</button>
+            </div>
+        </div>
+        
+        <!-- Detalles de Evaluación Antropométrica -->
+        <div id="antropometrica-details" class="details-panel">
+            <h3>Evaluación Antropométrica Detallada</h3>
+            <p><strong>Preconcepción:</strong></p>
+            <ul>
+                <li>Índice de Masa Corporal (IMC) para determinar bajo peso, normopeso, sobrepeso u obesidad</li>
+                <li>Circunferencia de cintura (riesgo metabólico si ≥80 cm en mujeres)</li>
+                <li>Porcentaje de grasa corporal (opcional, mediante bioimpedancia)</li>
+            </ul>
+            
+            <p><strong>Embarazo:</strong></p>
+            <ul>
+                <li>Aumento de peso gestacional según IOM 2009:
+                    <ul>
+                        <li>Bajo peso (IMC &lt;18.5): 12.5-18 kg</li>
+                        <li>Normal (IMC 18.5-24.9): 11.5-16 kg</li>
+                        <li>Sobrepeso (IMC 25-29.9): 7-11.5 kg</li>
+                        <li>Obesidad (IMC ≥30): 5-9 kg</li>
+                    </ul>
+                </li>
+                <li>Monitoreo de ganancia de peso por trimestre</li>
+                <li>Medición de altura uterina como indicador indirecto de crecimiento fetal</li>
+            </ul>
+            
+            <p><strong>Lactancia:</strong></p>
+            <ul>
+                <li>Evaluación de retención de peso posparto (riesgo de obesidad)</li>
+                <li>Monitoreo de cambios en composición corporal</li>
+                <li>Evaluación de pérdida de peso excesiva (puede afectar producción de leche)</li>
+            </ul>
+            
+            <p><strong>Herramientas:</strong> Tablas de la OMS, curvas de ganancia de peso gestacional, calibres y cintas métricas estandarizadas, balanzas calibradas.</p>
+        </div>
+        
+        <!-- Detalles de Evaluación Bioquímica -->
+        <div id="bioquimica-details" class="details-panel">
+            <h3>Evaluación Bioquímica Detallada</h3>
+            <p><strong>Preconcepción:</strong></p>
+            <ul>
+                <li><strong>Hemoglobina y ferritina:</strong> Evaluar reservas de hierro (ferritina &lt;30 ng/mL indica deficiencia)</li>
+                <li><strong>Ácido fólico y vitamina B12:</strong> Esenciales para prevención de defectos del tubo neural</li>
+                <li><strong>Vitamina D (25-OH-D):</strong> Niveles óptimos ≥30 ng/mL</li>
+                <li><strong>Perfil lipídico y glucosa:</strong> Identificar riesgo metabólico</li>
+                <li><strong>Pruebas tiroideas (TSH, T4 libre):</strong> Hipotiroidismo afecta fertilidad</li>
+            </ul>
+            
+            <p><strong>Embarazo:</strong></p>
+            <ul>
+                <li><strong>Hemograma completo:</strong> Anemia (Hb &lt;11 g/dL en 1er y 3er trimestre, &lt;10.5 g/dL en 2do trimestre)</li>
+                <li><strong>Glicemia:</strong> Cribado de diabetes gestacional (24-28 semanas)</li>
+                <li><strong>Albúmina y proteína total:</strong> Estado proteico</li>
+                <li><strong>Electrolitos:</strong> Balance hidroelectrolítico</li>
+                <li><strong>Perfil tiroideo:</strong> TSH ideal &lt;2.5 mUI/L en 1er trimestre</li>
+                <li><strong>Ácido úrico:</strong> Marcador de preeclampsia</li>
+            </ul>
+            
+            <p><strong>Lactancia:</strong></p>
+            <ul>
+                <li><strong>Vitamina D:</strong> Importante para transferencia a leche materna</li>
+                <li><strong>Calcio sérico:</strong> Evaluar pérdidas óseas</li>
+                <li><strong>Hierro y ferritina:</strong> Reponer reservas postparto</li>
+                <li><strong>Vitamina B12:</strong> Especialmente en madres vegetarianas/veganas</li>
+                <li><strong>Ácidos grasos:</strong> Perfil de omega-3 si consumo de pescado es bajo</li>
+            </ul>
+            
+            <p><strong>Pruebas validadas:</strong> Análisis de sangre (hemograma, química sérica), orina (yodo, creatinina), pruebas especializadas (ELISA para vitaminas).</p>
+        </div>
+        
+        <!-- Detalles de Evaluación Clínica -->
+        <div id="clinica-details" class="details-panel">
+            <h3>Evaluación Clínica Detallada</h3>
+            <p><strong>Preconcepción:</strong></p>
+            <ul>
+                <li><strong>Signos de deficiencia de hierro:</strong> Palidez conjuntival, queilitis angular, cabello quebradizo</li>
+                <li><strong>Signos de deficiencia de zinc:</strong> Uñas frágiles con manchas blancas, retraso en cicatrización</li>
+                <li><strong>Fatiga crónica:</strong> Puede indicar anemia o hipotiroidismo</li>
+                <li><strong>Examen bucal:</strong> Gingivitis, estomatitis angular (déficit B2, B6)</li>
+                <li><strong>Piel:</strong> Sequedad, hiperqueratosis folicular (vitamina A)</li>
+            </ul>
+            
+            <p><strong>Embarazo:</strong></p>
+            <ul>
+                <li><strong>Edema:</strong> Evaluar preeclampsia (especialmente si es facial o de manos)</li>
+                <li><strong>Hiperpigmentación:</strong> Melasma, línea alba (puede agravarse con déficit de folato)</li>
+                <li><strong>Calambres musculares:</strong> Posible déficit de magnesio/calcio</li>
+                <li><strong>Reflujo/acidez:</strong> Evaluar hábitos alimentarios</li>
+                <li><strong>Estreñimiento:</strong> Frecuencia y características</li>
+                <li><strong>Examen de mamas:</strong> Preparación para lactancia</li>
+            </ul>
+            
+            <p><strong>Lactancia:</strong></p>
+            <ul>
+                <li><strong>Mastitis:</strong> Dolor, enrojecimiento, fiebre (puede relacionarse con déficit de vitamina C o zinc)</li>
+                <li><strong>Pérdida de peso excesiva:</strong> &gt;1 kg/semana puede afectar producción láctea</li>
+                <li><strong>Estado de pezones:</strong> Grietas, dolor (puede afectar alimentación)</li>
+                <li><strong>Signos de deshidratación:</strong> Boca seca, orina concentrada</li>
+                <li><strong>Estado emocional:</strong> Evaluar depresión posparto</li>
+            </ul>
+            
+            <p><strong>Herramientas:</strong> Examen físico completo, historial médico, escalas validadas (Escala de Edimburgo para depresión), diarios de síntomas.</p>
+        </div>
+        
+        <!-- Detalles de Evaluación Dietética -->
+        <div id="dietetica-details" class="details-panel">
+            <h3>Evaluación Dietética Detallada</h3>
+            <p><strong>Métodos validados:</strong></p>
+            <ul>
+                <li><strong>Recordatorio 24h:</strong>
+                    <ul>
+                        <li>Detalla todo lo consumido en las últimas 24 horas</li>
+                        <li>Útil para evaluar patrón actual</li>
+                        <li>Puede repetirse en diferentes días</li>
+                    </ul>
+                </li>
+                <li><strong>Cuestionario de Frecuencia de Consumo:</strong>
+                    <ul>
+                        <li>Evalúa hábitos alimentarios a largo plazo</li>
+                        <li>Incluye preguntas sobre frecuencia de consumo de grupos alimentarios</li>
+                        <li>Ejemplo: FFQ (Food Frequency Questionnaire)</li>
+                    </ul>
+                </li>
+                <li><strong>Registro alimentario de 3 días:</strong>
+                    <ul>
+                        <li>Incluye 2 días laborales y 1 día de fin de semana</li>
+                        <li>Detalla cantidades, preparaciones y horarios</li>
+                        <li>Permite evaluación más precisa de nutrientes</li>
+                    </ul>
+                </li>
+                <li><strong>Historia dietética:</strong>
+                    <ul>
+                        <li>Entrevista estructurada sobre hábitos alimentarios</li>
+                        <li>Explora preferencias, aversiones y alergias</li>
+                    </ul>
+                </li>
+            </ul>
+            
+            <p><strong>Nutrientes Clave por Etapa:</strong></p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nutriente</th>
+                        <th>Preconcepción</th>
+                        <th>Embarazo</th>
+                        <th>Lactancia</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Ácido fólico</td>
+                        <td>400 μg/día</td>
+                        <td>600 μg/día</td>
+                        <td>500 μg/día</td>
+                    </tr>
+                    <tr>
+                        <td>Hierro</td>
+                        <td>18 mg/día</td>
+                        <td>27 mg/día</td>
+                        <td>9-10 mg/día</td>
+                    </tr>
+                    <tr>
+                        <td>Calcio</td>
+                        <td>1000 mg/día</td>
+                        <td>1000-1300 mg/día</td>
+                        <td>1000 mg/día</td>
+                    </tr>
+                    <tr>
+                        <td>Proteínas</td>
+                        <td>0.8 g/kg/día</td>
+                        <td>1.1 g/kg/día</td>
+                        <td>1.3 g/kg/día</td>
+                    </tr>
+                    <tr>
+                        <td>DHA</td>
+                        <td>200 mg/día</td>
+                        <td>200-300 mg/día</td>
+                        <td>200-300 mg/día</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <p><strong>Herramientas:</strong> Software (NutriSurvey, Food Processor), guías alimentarias (FAO/OMS), fotografías de porciones, modelos de alimentos.</p>
+        </div>
+        
+        <!-- Detalles de Evaluación de Estilo de Vida -->
+        <div id="estilo-vida-details" class="details-panel">
+            <h3>Evaluación de Estilo de Vida y Factores Psicosociales</h3>
+            <p><strong>Preconcepción:</strong></p>
+            <ul>
+                <li><strong>Consumo de alcohol/tabaco:</strong> Evaluar cantidad y frecuencia (riesgo fetal)</li>
+                <li><strong>Actividad física:</strong> Tipo, frecuencia e intensidad (mejora fertilidad)</li>
+                <li><strong>Estrés:</strong> Evaluar niveles y mecanismos de afrontamiento</li>
+                <li><strong>Horarios laborales:</strong> Turnos nocturnos pueden afectar ciclos hormonales</li>
+                <li><strong>Acceso a alimentos saludables:</strong> Desiertos alimentarios, recursos económicos</li>
+            </ul>
+            
+            <p><strong>Embarazo:</strong></p>
+            <ul>
+                <li><strong>Náuseas/vómitos:</strong> Frecuencia, intensidad y manejo (requiere ajustes dietéticos)</li>
+                <li><strong>Antojos/aversiones:</strong> Impacto en calidad nutricional</li>
+                <li><strong>Estrés:</strong> Impacto en ganancia de peso y salud fetal</li>
+                <li><strong>Actividad física:</strong> Adaptación a cambios corporales</li>
+                <li><strong>Sueño:</strong> Calidad y cantidad (afecta metabolismo)</li>
+            </ul>
+            
+            <p><strong>Lactancia:</strong></p>
+            <ul>
+                <li><strong>Soporte social:</strong> Ayuda con tareas domésticas/cuidado infantil</li>
+                <li><strong>Depresión posparto:</strong> Afecta apetito y adherencia a recomendaciones</li>
+                <li><strong>Fatiga:</strong> Manejo de demandas del recién nacido</li>
+                <li><strong>Tiempo para alimentarse:</strong> Identificar barreras para comidas regulares</li>
+                <li><strong>Conocimientos sobre lactancia:</strong> Mitos y creencias culturales</li>
+            </ul>
+            
+            <p><strong>Herramientas:</strong> Cuestionarios (Edinburgh Postnatal Depression Scale), entrevistas motivacionales, escalas de estrés percibido, evaluación de red de apoyo social.</p>
+        </div>
+    </section>
+
+    <section id="diagnostico">
+        <h2>Diagnóstico Nutricional</h2>
+        <p>Para evaluar el estado nutricional en las etapas de preconcepción, embarazo y lactancia, se consideran los <strong>dominios de la nutrición</strong> según la <strong>Terminología Internacional de Diagnósticos Nutricionales (NICD/IDNT)</strong> adaptados a las necesidades específicas de cada fase.</p>
+        
+        <h3>Dominios Relevantes</h3>
+        <ol>
+            <li><strong>Ingesta</strong> (Adecuación de macro y micronutrientes)</li>
+            <li><strong>Metabolismo</strong> (Cambios fisiológicos, hormonales y digestivos)</li>
+            <li><strong>Estado Bioquímico</strong> (Niveles de vitaminas, minerales, hemoglobina, etc.)</li>
+            <li><strong>Peso Corporal y Composición Corporal</strong> (IMC, ganancia de peso gestacional)</li>
+            <li><strong>Factores Ambientales y Conductuales</strong> (Acceso a alimentos, hábitos, educación nutricional)</li>
+            <li><strong>Necesidades Fisiológicas Aumentadas</strong> (Demandas energéticas y de nutrientes)</li>
+        </ol>
+        
+        <h3>Posibles Diagnósticos Nutricionales (PES)</h3>
+        
+        <div class="pes-examples">
+            <h4>Preconcepción</h4>
+            <div class="pes-example">
+                <p><strong>Problema (P):</strong> Déficit de ingesta de ácido fólico</p>
+                <p><strong>Etiología (E):</strong> Relacionado con bajo consumo de alimentos fortificados o suplementos</p>
+                <p><strong>Signos/Síntomas (S):</strong> Evidenciado por niveles séricos bajos de folato (&lt;3 ng/mL)</p>
+            </div>
+            
+            <div class="pes-example">
+                <p><strong>P:</strong> Riesgo de ingesta inadecuada de hierro</p>
+                <p><strong>E:</strong> Relacionado con antecedentes de menstruaciones abundantes y bajo consumo de fuentes de hierro hemo</p>
+                <p><strong>S:</strong> Evidenciado por ferritina &lt;30 ng/mL</p>
+            </div>
+            
+            <h4>Embarazo</h4>
+            <div class="pes-example">
+                <p><strong>P:</strong> Aumento de necesidades de energía y proteínas</p>
+                <p><strong>E:</strong> Relacionado con el crecimiento fetal</p>
+                <p><strong>S:</strong> Evidenciado por ganancia de peso insuficiente (&lt;1 kg/mes en segundo trimestre)</p>
+            </div>
+            
+            <div class="pes-example">
+                <p><strong>P:</strong> Déficit de ingesta de hierro</p>
+                <p><strong>E:</strong> Relacionado con aumento del volumen sanguíneo y demandas fetales</p>
+                <p><strong>S:</strong> Evidenciado por hemoglobina &lt; 11 g/dL y ferritina baja</p>
+            </div>
+            
+            <h4>Lactancia</h4>
+            <div class="pes-example">
+                <p><strong>P:</strong> Aumento de necesidades energéticas y de líquidos</p>
+                <p><strong>E:</strong> Relacionado con producción de leche materna</p>
+                <p><strong>S:</strong> Evidenciado por ingesta hídrica &lt; 3 L/día y fatiga</p>
+            </div>
+            
+            <div class="pes-example">
+                <p><strong>P:</strong> Déficit de ingesta de calcio y vitamina D</p>
+                <p><strong>E:</strong> Relacionado con alta demanda para síntesis de leche</p>
+                <p><strong>S:</strong> Evidenciado por consumo &lt; 1000 mg/día de calcio</p>
+            </div>
+        </div>
+        
+        <h3>Ejemplo de PES Completo con Intervención</h3>
+        <div class="pes-intervention">
+            <div class="pes-example">
+                <p><strong>Problema (P):</strong> Déficit de ingesta de hierro</p>
+                <p><strong>Etiología (E):</strong> Relacionado con aumento del volumen sanguíneo y demandas fetales</p>
+                <p><strong>Signos/Síntomas (S):</strong> Evidenciado por hemoglobina 10.2 g/dL, fatiga y palidez</p>
+            </div>
+            
+            <h4>Intervención:</h4>
+            <ul>
+                <li><strong>Suplementación:</strong> Hierro (30-60 mg/día) + vitamina C (100 mg) para mejorar absorción</li>
+                <li><strong>Educación nutricional:</strong>
+                    <ul>
+                        <li>Fuentes alimentarias de hierro hemo (carnes rojas, pescado, aves)</li>
+                        <li>Fuentes de hierro no hemo (lentejas, espinacas) consumidas con vitamina C</li>
+                        <li>Evitar consumo con café/té que inhiben absorción</li>
+                    </ul>
+                </li>
+                <li><strong>Monitoreo:</strong> Hemoglobina y ferritina en 4 semanas</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="intervencion">
+        <h2>Intervención Nutricional</h2>
+        <p>Una intervención nutricional integral en la mujer durante las etapas reproductivas debe considerar los <strong>5 dominios de la nutrición</strong>, estableciendo metas SMART y utilizando estrategias educativas basadas en la taxonomía de Bloom para garantizar la adherencia y efectividad.</p>
+        
+        <h3>Intervención por Dominios</h3>
+        
+        <div class="intervention-domains">
+            <div class="domain">
+                <h4>1. Dominio Alimentario-Nutricional</h4>
+                <p><strong>Objetivo:</strong> Asegurar una dieta equilibrada que cubra los requerimientos energéticos y de micronutrientes.</p>
+                
+                <p><strong>Ejemplos/recomendaciones:</strong></p>
+                <ul>
+                    <li><strong>Preconcepción:</strong>
+                        <ul>
+                            <li>Dieta rica en ácido fólico (verduras verdes, legumbres, cereales fortificados)</li>
+                            <li>Hierro (carnes rojas, espinacas con vitamina C)</li>
+                            <li>Yodo (pescados, sal yodada)</li>
+                            <li>Dieta Mediterránea adaptada (aceite de oliva, pescado, frutos secos)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Embarazo:</strong>
+                        <ul>
+                            <li>Aumentar proteínas (huevo, lácteos, carnes magras)</li>
+                            <li>Hierro (carnes rojas 2-3 veces/semana)</li>
+                            <li>Calcio (leche, almendras, brócoli)</li>
+                            <li>Omega-3 (salmón, chía, nueces)</li>
+                            <li>Evitar pescados con alto mercurio (pez espada, tiburón)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Lactancia:</strong>
+                        <ul>
+                            <li>Aumentar calorías (+500 kcal/día con alimentos nutritivos)</li>
+                            <li>Hidratación (3L agua/día)</li>
+                            <li>Vitamina A (zanahoria, espinacas, huevos)</li>
+                            <li>Proteínas (1.3 g/kg/día)</li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <p><strong>Formatos:</strong></p>
+                <ul>
+                    <li>Plan de alimentación semanal (ejemplo: desayuno con huevo, avena y fruta; almuerzo con quinoa, pollo y ensalada)</li>
+                    <li>Dieta Mediterránea adaptada a cada etapa</li>
+                    <li>Guías visuales de porciones y frecuencia de consumo</li>
+                </ul>
+            </div>
+            
+            <div class="domain">
+                <h4>2. Dominio Fisiológico</h4>
+                <p><strong>Objetivo:</strong> Manejar cambios metabólicos y digestivos característicos de cada etapa.</p>
+                
+                <p><strong>Recomendaciones:</strong></p>
+                <ul>
+                    <li><strong>Náuseas matutinas:</strong>
+                        <ul>
+                            <li>Pequeñas comidas frecuentes (cada 2-3 horas)</li>
+                            <li>Alimentos fríos y secos (galletas, tostadas)</li>
+                            <li>Jengibre (té, caramelos)</li>
+                            <li>Evitar olores fuertes</li>
+                        </ul>
+                    </li>
+                    <li><strong>Estreñimiento:</strong>
+                        <ul>
+                            <li>Fibra (kiwi, avena, ciruelas) + agua</li>
+                            <li>Actividad física regular</li>
+                            <li>Probióticos (yogur, kéfir)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Acidez:</strong>
+                        <ul>
+                            <li>Evitar acostarse después de comer</li>
+                            <li>Comidas pequeñas y frecuentes</li>
+                            <li>Evitar alimentos irritantes (picantes, café, chocolate)</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="domain">
+                <h4>3. Dominio Conductual-Psicológico</h4>
+                <p><strong>Objetivo:</strong> Promover hábitos saludables y manejar aspectos psicológicos que afectan la alimentación.</p>
+                
+                <p><strong>Estrategias:</strong></p>
+                <ul>
+                    <li>Mindfulness eating para evitar excesos</li>
+                    <li>Sustitución de antojos no saludables (ej.: chocolate negro en lugar de dulces procesados)</li>
+                    <li>Manejo de cravings con alternativas saludables</li>
+                    <li>Técnicas de relajación para manejar estrés/aniedad</li>
+                    <li>Apoyo psicológico en casos de depresión posparto</li>
+                </ul>
+            </div>
+            
+            <div class="domain">
+                <h4>4. Dominio Ambiental-Social</h4>
+                <p><strong>Objetivo:</strong> Garantizar acceso a alimentos seguros y apoyo social.</p>
+                
+                <p><strong>Acciones:</strong></p>
+                <ul>
+                    <li>Educación sobre higiene de alimentos (evitar lácteos no pasteurizados, carnes crudas)</li>
+                    <li>Involucrar a la pareja/familia en la preparación de comidas</li>
+                    <li>Consejería sobre seguridad alimentaria</li>
+                    <li>Recursos comunitarios (programas de asistencia alimentaria)</li>
+                    <li>Grupos de apoyo para lactancia</li>
+                </ul>
+            </div>
+            
+            <div class="domain">
+                <h4>5. Dominio Clínico</h4>
+                <p><strong>Objetivo:</strong> Monitorear y suplementar según necesidades individuales.</p>
+                
+                <p><strong>Ejemplos:</strong></p>
+                <ul>
+                    <li>Suplementos prenatales (ácido fólico, hierro, DHA)</li>
+                    <li>Control de ganancia de peso según IMC preconcepcional</li>
+                    <li>Suplementación con vitamina D en casos de deficiencia</li>
+                    <li>Hierro intravenoso en anemias severas</li>
+                    <li>Protocolos para diabetes gestacional</li>
+                </ul>
+            </div>
+        </div>
+        
+        <h3>Metas SMART</h3>
+        <p>Las metas SMART (Específicas, Medibles, Alcanzables, Relevantes, con Tiempo definido) son esenciales para el éxito de la intervención nutricional.</p>
+        
+        <div class="smart-goals">
+            <div class="goal">
+                <p><strong>"Aumentar el consumo de ácido fólico a 400 mcg/día mediante la inclusión diaria de espinacas o lentejas en 3 meses."</strong></p>
+                <ul>
+                    <li><strong>Específica:</strong> Consumo de folato a través de alimentos específicos</li>
+                    <li><strong>Medible:</strong> Registro en diario alimenticio y posible análisis de niveles séricos</li>
+                    <li><strong>Alcanzable:</strong> Alimentos accesibles y de fácil preparación</li>
+                    <li><strong>Relevante:</strong> Previene defectos del tubo neural en futuros embarazos</li>
+                    <li><strong>Tiempo:</strong> 3 meses para establecer el hábito</li>
+                </ul>
+            </div>
+            
+            <div class="goal">
+                <p><strong>"Lograr una ganancia de peso gestacional de 11-16 kg (IMC normal) mediante una dieta balanceada y ejercicio moderado 3 veces/semana."</strong></p>
+                <ul>
+                    <li><strong>Específica:</strong> Ganancia de peso según recomendaciones para IMC normal</li>
+                    <li><strong>Medible:</strong> Pesos mensuales en consulta</li>
+                    <li><strong>Alcanzable:</strong> Plan de alimentación personalizado y actividad física adecuada</li>
+                    <li><strong>Relevante:</strong> Reduce riesgo de complicaciones gestacionales</li>
+                    <li><strong>Tiempo:</strong> Durante todo el embarazo</li>
+                </ul>
+            </div>
+            
+            <div class="goal">
+                <p><strong>"Aumentar la ingesta hídrica a 3L/día durante la lactancia mediante el consumo de 8 vasos de agua + 2 tazas de infusiones + 1 caldo diario en 2 semanas."</strong></p>
+                <ul>
+                    <li><strong>Específica:</strong> Cantidad y tipos de líquidos definidos</li>
+                    <li><strong>Medible:</strong> Registro en app o cuaderno</li>
+                    <li><strong>Alcanzable:</strong> Distribución a lo largo del día</li>
+                    <li><strong>Relevante:</strong> Mantiene producción adecuada de leche</li>
+                    <li><strong>Tiempo:</strong> 2 semanas para establecer el hábito</li>
+                </ul>
+            </div>
+        </div>
+        
+        <h3>Educación Nutricional (Taxonomía de Bloom)</h3>
+        <p>La educación nutricional debe cubrir todos los niveles cognitivos para garantizar comprensión y aplicación:</p>
+        
+        <div class="bloom-taxonomy">
+            <div class="bloom-level">
+                <h4>Recordar</h4>
+                <ul>
+                    <li>Listar alimentos ricos en hierro</li>
+                    <li>Nombrar vitaminas prenatales esenciales</li>
+                    <li>Identificar alimentos a evitar durante el embarazo</li>
+                </ul>
+            </div>
+            
+            <div class="bloom-level">
+                <h4>Comprender</h4>
+                <ul>
+                    <li>Explicar por qué el calcio es vital en el embarazo</li>
+                    <li>Describir cómo el DHA beneficia el desarrollo fetal</li>
+                    <li>Interpretar etiquetas nutricionales</li>
+                </ul>
+            </div>
+            
+            <div class="bloom-level">
+                <h4>Aplicar</h4>
+                <ul>
+                    <li>Crear un menú semanal equilibrado</li>
+                    <li>Adaptar recetas familiares para aumentar contenido nutricional</li>
+                    <li>Planificar compras saludables</li>
+                </ul>
+            </div>
+            
+            <div class="bloom-level">
+                <h4>Analizar</h4>
+                <ul>
+                    <li>Comparar opciones de snacks saludables vs. ultraprocesados</li>
+                    <li>Diferenciar entre fuentes de hierro hemo y no hemo</li>
+                    <li>Relacionar síntomas con posibles deficiencias nutricionales</li>
+                </ul>
+            </div>
+            
+            <div class="bloom-level">
+                <h4>Evaluar</h4>
+                <ul>
+                    <li>Automonitorear síntomas de deficiencias</li>
+                    <li>Valorar progreso hacia metas nutricionales</li>
+                    <li>Juzgar la calidad de diferentes planes alimentarios</li>
+                </ul>
+            </div>
+            
+            <div class="bloom-level">
+                <h4>Crear</h4>
+                <ul>
+                    <li>Diseñar un plan de alimentación familiar que incluya necesidades de la madre</li>
+                    <li>Elaborar recetas nutritivas para manejar náuseas</li>
+                    <li>Desarrollar estrategias para mantener hábitos saludables</li>
+                </ul>
+            </div>
+        </div>
+        
+        <p><strong>Formatos de educación:</strong></p>
+        <ul>
+            <li>Talleres prácticos (ej.: preparación de meriendas saludables)</li>
+            <li>Material visual (infografías sobre porciones recomendadas)</li>
+            <li>Apps de seguimiento nutricional</li>
+            <li>Videos demostrativos</li>
+            <li>Grupos de apoyo y discusión</li>
+        </ul>
+    </section>
+
+    <section id="monitoreo">
+        <h2>Monitoreo y Seguimiento</h2>
+        <p>Un adecuado monitoreo nutricional en las etapas de preconcepción, embarazo y lactancia es esencial para garantizar la salud materno-infantil. A continuación se presenta un esquema completo de variables clave, metas basadas en evidencia y una propuesta de hoja de seguimiento.</p>
+        
+        <h3>Variables Clave y Metas Nutricionales</h3>
+        
+        <div class="monitoring-variables">
+            <h4>A. Preconcepción</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Variable</th>
+                        <th>Meta</th>
+                        <th>Referencia</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>IMC (kg/m²)</td>
+                        <td>18.5-24.9 (normal)</td>
+                        <td>OMS</td>
+                    </tr>
+                    <tr>
+                        <td>Ácido fólico (μg/día)</td>
+                        <td>≥400 μg/día (suplementación 3 meses antes)</td>
+                        <td>CDC, OMS</td>
+                    </tr>
+                    <tr>
+                        <td>Hierro (mg/día)</td>
+                        <td>18 mg/día (suplementar si ferritina &lt;30 ng/mL)</td>
+                        <td>OMS</td>
+                    </tr>
+                    <tr>
+                        <td>Estado de vitamina D</td>
+                        <td>≥30 ng/mL (75 nmol/L)</td>
+                        <td>Endocrine Society</td>
+                    </tr>
+                    <tr>
+                        <td>Consumo de alcohol/tabaco</td>
+                        <td>Abstinencia</td>
+                        <td>ACOG</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h4>B. Embarazo</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Variable</th>
+                        <th>Meta</th>
+                        <th>Referencia</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Aumento de peso gestacional</td>
+                        <td>
+                            <ul>
+                                <li>Bajo peso (IMC &lt;18.5): 12.5-18 kg</li>
+                                <li>Normal (IMC 18.5-24.9): 11.5-16 kg</li>
+                                <li>Sobrepeso (IMC 25-29.9): 7-11.5 kg</li>
+                                <li>Obesidad (IMC ≥30): 5-9 kg</li>
+                            </ul>
+                        </td>
+                        <td>IOM 2009</td>
+                    </tr>
+                    <tr>
+                        <td>Hierro (mg/día)</td>
+                        <td>27 mg/día + suplementación si anemia (Hb &lt;11 g/dL)</td>
+                        <td>OMS</td>
+                    </tr>
+                    <tr>
+                        <td>Ácido fólico (μg/día)</td>
+                        <td>600 μg/día</td>
+                        <td>NIH</td>
+                    </tr>
+                    <tr>
+                        <td>Calcio (mg/día)</td>
+                        <td>1000-1300 mg/día (suplementar si ingesta &lt;800 mg/día)</td>
+                        <td>WHO/FAO</td>
+                    </tr>
+                    <tr>
+                        <td>Proteínas (g/día)</td>
+                        <td>+25 g/día respecto a preconcepción (~71 g/día)</td>
+                        <td>FAO/WHO/UNU</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h4>C. Lactancia</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Variable</th>
+                        <th>Meta</th>
+                        <th>Referencia</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Energía adicional (kcal/día)</td>
+                        <td>+450-500 kcal/día (primeros 6 meses)</td>
+                        <td>IOM</td>
+                    </tr>
+                    <tr>
+                        <td>Hidratación (L/día)</td>
+                        <td>≥2.5-3 L/día (agua + líquidos saludables)</td>
+                        <td>EFSA</td>
+                    </tr>
+                    <tr>
+                        <td>Omega-3 (DHA, mg/día)</td>
+                        <td>≥200-300 mg/día (pescado 2-3 veces/semana o suplemento)</td>
+                        <td>FAO/WHO</td>
+                    </tr>
+                    <tr>
+                        <td>Vitamina A (μg/día)</td>
+                        <td>1300 μg/día (lactancia exclusiva)</td>
+                        <td>NIH</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <h3>Propuesta de Hoja de Monitoreo Nutricional</h3>
+        
+        <div class="monitoring-sheet">
+            <div class="patient-info">
+                <p><strong>Nombre:</strong> _____________________________ <strong>Edad:</strong> ___ <strong>Fecha:</strong> ___/___/_____</p>
+                <p><strong>Etapa:</strong> ☐ Preconcepción ☐ Embarazo (___ semanas) ☐ Lactancia (___ meses)</p>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Parámetro</th>
+                        <th>Basal</th>
+                        <th>1er Control</th>
+                        <th>2do Control</th>
+                        <th>Meta</th>
+                        <th>Observaciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Peso (kg)</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>Según IMC</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>IMC</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>18.5-24.9</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Hemoglobina (g/dL)</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>≥11</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Ferritina (ng/mL)</td>
+                        <td></td>
+          <td></td>
+                        <td></td>
+                        <td>≥30</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Vitamina D (ng/mL)</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>≥30</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Ácido fólico (μg/día)</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>400-600</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Calcio (mg/día)</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>1000-1300</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Suplementos</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>Según necesidad</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Consumo pescado/semana</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>2-3 veces</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Hidratación (L/día)</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>≥2.5</td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="monitoring-notes">
+                <p><strong>Notas:</strong></p>
+                <ul>
+                    <li>Realizar mediciones cada trimestre en preconcepción y embarazo, y cada 2 meses en lactancia.</li>
+                    <li>Ajustar suplementos según resultados de laboratorio.</li>
+                    <li>En embarazo, monitorear ganancia de peso mensual según IOM 2009.</li>
+                    <li>En lactancia, evaluar producción láctea y síntomas de deficiencias.</li>
+                </ul>
+            </div>
+        
+        <h3>Frecuencia Recomendada de Monitoreo</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Etapa</th>
+                    <th>Parámetros Antropométricos</th>
+                    <th>Parámetros Bioquímicos</th>
+                    <th>Evaluación Dietética</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Preconcepción</td>
+                    <td>Cada 3 meses</td>
+                    <td>Cada 6 meses o según riesgo</td>
+                    <td>Cada 3 meses</td>
+                </tr>
+                <tr>
+                    <td>Embarazo (1er trimestre)</td>
+                    <td>Mensual</td>
+                    <td>Inicial y según necesidad</td>
+                    <td>Inicial</td>
+                </tr>
+                <tr>
+                    <td>Embarazo (2do trimestre)</td>
+                    <td>Cada 2 semanas</td>
+                    <td>24-28 semanas (glucosa)</td>
+                    <td>Cada mes</td>
+                </tr>
+                <tr>
+                    <td>Embarazo (3er trimestre)</td>
+                    <td>Semanal</td>
+                    <td>Según necesidad</td>
+                    <td>Cada mes</td>
+                </tr>
+                <tr>
+                    <td>Lactancia (0-6 meses)</td>
+                    <td>Cada 2 meses</td>
+                    <td>Según síntomas</td>
+                    <td>Cada 2 meses</td>
+                </tr>
+                <tr>
+                    <td>Lactancia (>6 meses)</td>
+                    <td>Cada 3 meses</td>
+                    <td>Según síntomas</td>
+                    <td>Cada 3 meses</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="recursos">
+        <h2>Recursos Adicionales</h2>
+        
+        <div class="resource-categories">
+            <div class="category">
+                <h3>Guías y Organizaciones</h3>
+                <ul>
+                    <li><a href="https://www.who.int/" target="_blank">Organización Mundial de la Salud (OMS)</a> - Guías de nutrición en embarazo y lactancia</li>
+                    <li><a href="https://www.unicef.org/" target="_blank">UNICEF</a> - Programas de nutrición materno-infantil</li>
+                    <li><a href="https://www.acog.org/" target="_blank">ACOG</a> - Colegio Americano de Obstetras y Ginecólogos</li>
+                    <li><a href="https://www.eatright.org/" target="_blank">Academy of Nutrition and Dietetics</a> - Recursos para profesionales</li>
+                    <li><a href="https://www.cdc.gov/pregnancy/spanish/index.html" target="_blank">CDC - Embarazo</a> - Información basada en evidencia</li>
+                </ul>
+            </div>
+            
+            <div class="category">
+                <h3>Instrumentos de Evaluación</h3>
+                <ul>
+                    <li><a href="https://www.mna-elderly.com/sites/default/files/2021-10/MNA-spanish.pdf" target="_blank">Mini Nutritional Assessment (MNA)</a> - Evaluación del estado nutricional</li>
+                    <li><a href="https://www.nutricionemocional.es/sites/default/files/mst_a4.pdf" target="_blank">Malnutrition Screening Tool (MST)</a> - Herramienta de cribado nutricional</li>
+                </ul>
+            </div>
+            
+            <div class="category">
+                <h3>Calculadoras y Herramientas</h3>
+                <ul>
+                    <li><a href="#" class="calculator-link">Calculadora de IMC y ganancia de peso gestacional</a></li>
+                    <li><a href="#" class="calculator-link">Calculadora de necesidades calóricas por etapa</a></li>
+                    <li><a href="#" class="calculator-link">Evaluador de ingesta de micronutrientes</a></li>
+                    <li><a href="https://nutre.in/" target="_blank" class="calculator-link">Planificador de menús semanales</a></li>
+                    <li><a href="#" class="calculator-link">Rastreador de síntomas y progreso</a></li>
+                </ul>
+            </div>
+            
+            <div class="category">
+                <h3>Apps Recomendadas</h3>
+                <ul>
+                    <li><strong>MyFitnessPal</strong> - Registro de alimentos y nutrientes</li>
+                    <li><strong>Ovia Pregnancy</strong> - Seguimiento de embarazo y nutrición</li>
+                    <li><strong>Baby2Body</strong> - Salud y nutrición en embarazo y posparto</li>
+                    <li><strong>Glow Nurture</strong> - Comunidad y seguimiento de embarazo</li>
+                    <li><strong>LactMed</strong> - Información sobre medicamentos y lactancia</li>
+                </ul>
+            </div>
+            
+            <div class="category">
+                <h3>Libros y Publicaciones</h3>
+                <ul>
+                    <li><em>"Nutrition During Pregnancy and Lactation"</em> - National Academies Press</li>
+                    <li><em>"The Whole 9 Months"</em> - Jennifer Lang</li>
+                    <li><em>"Real Food for Pregnancy"</em> - Lily Nichols</li>
+                    <li><em>"The Breastfeeding Mother's Guide to Making More Milk"</em> - Diana West</li>
+                    <li><em>"Expecting Better"</em> - Emily Oster</li>
+                </ul>
+            </div>
+            
+            <div class="category">
+                <h3>Recursos en Español</h3>
+                <ul>
+                    <li><a href="https://www.clapops.org/" target="_blank">CLAP OPS/OMS</a> - Centro Latinoamericano de Perinatología</li>
+                    <li><a href="https://www.aeped.es/" target="_blank">AEPED</a> - Asociación Española de Pediatría</li>
+                    <li><a href="https://www.senpe.com/" target="_blank">SENPE</a> - Sociedad Española de Nutrición Parenteral y Enteral</li>
+                    <li><a href="https://www.fao.org/americas/publicaciones/es/" target="_blank">FAO América Latina</a> - Publicaciones sobre nutrición</li>
+                </ul>
+            </div>
+            
+            <div class="category">
+                <h3>Líneas de Ayuda y Apoyo</h3>
+                <ul>
+                    <li><strong>Línea de lactancia materna:</strong> 1-800-XXX-XXXX</li>
+                    <li><strong>Apoyo para depresión posparto:</strong> 1-800-XXX-XXXX</li>
+                    <li><strong>Asesoría nutricional gratuita:</strong> Consultar en centros de salud locales</li>
+                    <li><strong>Grupos de apoyo:</strong> Buscar en hospitales y centros comunitarios</li>
+                </ul>
+            </div>
+        </div>
+        
+        <h3>Referencias Bibliográficas (Estilo Vancouver)</h3>
+        <ol class="references">
+            <li>World Health Organization. WHO recommendations on antenatal care for a positive pregnancy experience. Geneva: WHO; 2016.</li>
+            <li>Institute of Medicine (US) Committee on Nutritional Status During Pregnancy and Lactation. Nutrition During Pregnancy: Part I Weight Gain, Part II Nutrient Supplements. Washington (DC): National Academies Press; 1990.</li>
+            <li>Koletzko B, Godfrey KM, Poston L, et al. Nutrition during pregnancy, lactation and early childhood and its implications for maternal and long-term child health: The Early Nutrition Project recommendations. Ann Nutr Metab. 2019;74(2):93-106.</li>
+            <li>American College of Obstetricians and Gynecologists. Nutrition During Pregnancy. FAQ001. June 2020.</li>
+            <li>Haider BA, Bhutta ZA. Multiple-micronutrient supplementation for women during pregnancy. Cochrane Database Syst Rev. 2017;4:CD004905.</li>
+            <li>Stephenson J, Heslehurst N, Hall J, et al. Before the beginning: nutrition and lifestyle in the preconception period and its importance for future health. Lancet. 2018;391(10132):1830-1841.</li>
+            <li>Ballard O, Morrow AL. Human milk composition: nutrients and bioactive factors. Pediatr Clin North Am. 2013;60(1):49-74.</li>
+        </ol>
+    </section>
+
+    <!-- Modal para Calculadoras -->
+    <div id="calculatorModal" class="calculator-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3 id="modalTitle">Calculadora</h3>
+            <div class="calculator-form" id="calculatorForm">
+                <!-- El contenido se llena dinámicamente según la calculadora seleccionada -->
+            </div>
+            <div class="calculator-result" id="calculatorResult"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Contacto</h4>
+                <p>nutricionmujer@example.com</p>
+                <p>Teléfono: +1 234 567 890</p>
+            </div>
+            <div class="footer-section">
+                <h4>Descargo de responsabilidad</h4>
+                <p>La información proporcionada en este sitio web no sustituye el consejo médico profesional. Consulte siempre con su proveedor de atención médica.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Síguenos</h4>
+                <div class="social-icons">
+                    <a href="#"><img src="facebook-icon.png" alt="Facebook"></a>
+                    <a href="#"><img src="twitter-icon.png" alt="Twitter"></a>
+                    <a href="#"><img src="instagram-icon.png" alt="Instagram"></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2023 Nutrición en la Mujer - Todos los derechos reservados</p>
+        </div>
+    </footer>
+
+    <script>
+        // Funcionalidad para pestañas
+        function openTab(evt, tabName) {
+            var i, tabcontent, tabbuttons;
+            
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            
+            tabbuttons = document.getElementsByClassName("tab-button");
+            for (i = 0; i < tabbuttons.length; i++) {
+                tabbuttons[i].classList.remove("active");
+            }
+            
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+        
+        // Funcionalidad para acordeones
+        var acc = document.getElementsByClassName("accordion");
+        for (var i = 0; i < acc.length; i++) {
+            acc[i].addEventListener("click", function() {
+                this.classList.toggle("active");
+                var panel = this.nextElementSibling;
+                if (panel.style.maxHeight) {
+                    panel.style.maxHeight = null;
+                } else {
+                    panel.style.maxHeight = panel.scrollHeight + "px";
+                } 
+            });
+        }
+        
+        // Funcionalidad para mostrar detalles de evaluación
+        function showDetails(detailId) {
+            // Ocultar todos los paneles primero
+            var allPanels = document.querySelectorAll('.details-panel');
+            allPanels.forEach(function(panel) {
+                panel.style.display = "none";
+            });
+            
+            // Mostrar el panel seleccionado
+            var detailPanel = document.getElementById(detailId + "-details");
+            if (detailPanel.style.display === "block") {
+                detailPanel.style.display = "none";
+            } else {
+                detailPanel.style.display = "block";
+                // Hacer scroll suave al panel
+                detailPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+        
+        // Modal para calculadoras
+        var modal = document.getElementById("calculatorModal");
+        var span = document.getElementsByClassName("close-modal")[0];
+        
+        span.onclick = function() {
+            modal.style.display = "none";
+        }
+        
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+        
+        // Configurar calculadoras
+        document.querySelectorAll('.calculator-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                var calculatorType = this.textContent;
+                document.getElementById('modalTitle').textContent = calculatorType;
+                
+                var formHtml = '';
+                var resultHtml = '';
+                
+                if (calculatorType.includes('IMC')) {
+                    formHtml = `
+                        <label for="weight">Peso (kg):</label>
+                        <input type="number" id="weight" step="0.1" required>
+                        
+                        <label for="height">Altura (m):</label>
+                        <input type="number" id="height" step="0.01" required>
+                        
+                        <button type="button" onclick="calculateBMI()">Calcular</button>
+                    `;
+                    resultHtml = '<h4>Resultado:</h4><p id="bmiResult"></p><p id="bmiCategory"></p>';
+                } else if (calculatorType.includes('calóricas')) {
+                    formHtml = `
+                        <label for="age">Edad:</label>
+                        <input type="number" id="age" required>
+                        
+                        <label for="activity">Nivel de actividad:</label>
+                        <select id="activity" required>
+                            <option value="1.2">Sedentario (poco o ningún ejercicio)</option>
+                            <option value="1.375">Ligera (ejercicio ligero 1-3 días/semana)</option>
+                            <option value="1.55">Moderada (ejercicio moderado 3-5 días/semana)</option>
+                            <option value="1.725">Intensa (ejercicio intenso 6-7 días/semana)</option>
+                            <option value="1.9">Muy intensa (ejercicio muy intenso y trabajo físico)</option>
+                        </select>
+                        
+                        <label for="pregnancyStage">Etapa:</label>
+                        <select id="pregnancyStage" required>
+                            <option value="0">Preconcepción</option>
+                            <option value="340">Embarazo 2do trimestre (+340 kcal)</option>
+                            <option value="450">Embarazo 3er trimestre (+450 kcal)</option>
+                            <option value="500">Lactancia (+500 kcal)</option>
+                        </select>
+                        
+                        <button type="button" onclick="calculateCalories()">Calcular</button>
+                    `;
+                    resultHtml = '<h4>Resultado:</h4><p id="calorieResult"></p>';
+                } else if (calculatorType.includes('micronutrientes')) {
+                    formHtml = `
+                        <label for="foodGroup">Grupo alimentario:</label>
+                        <select id="foodGroup" required>
+                            <option value="folate">Ácido fólico</option>
+                            <option value="iron">Hierro</option>
+                            <option value="calcium">Calcio</option>
+                            <option value="dha">DHA</option>
+                        </select>
+                        
+                        <label for="servings">Porciones por día:</label>
+                        <input type="number" id="servings" step="0.5" required>
+                        
+                        <button type="button" onclick="calculateNutrients()">Calcular</button>
+                    `;
+                    resultHtml = '<h4>Resultado:</h4><p id="nutrientResult"></p><p id="nutrientRecommendation"></p>';
+                } else {
+                    formHtml = '<p>Calculadora en desarrollo</p>';
+                    resultHtml = '';
+                }
+                
+                document.getElementById('calculatorForm').innerHTML = formHtml;
+                document.getElementById('calculatorResult').innerHTML = resultHtml;
+                document.getElementById('calculatorResult').style.display = 'none';
+                modal.style.display = "block";
+            });
+        });
+        
+        // Funciones de cálculo
+        function calculateBMI() {
+            var weight = parseFloat(document.getElementById('weight').value);
+            var height = parseFloat(document.getElementById('height').value);
+            
+            if (weight && height) {
+                var bmi = (weight / (height * height)).toFixed(1);
+                var category = '';
+                
+                if (bmi < 18.5) category = 'Bajo peso';
+                else if (bmi >= 18.5 && bmi < 25) category = 'Peso normal';
+                else if (bmi >= 25 && bmi < 30) category = 'Sobrepeso';
+                else category = 'Obesidad';
+                
+                document.getElementById('bmiResult').textContent = 'Su IMC es: ' + bmi;
+                document.getElementById('bmiCategory').textContent = 'Categoría: ' + category;
+                document.getElementById('calculatorResult').style.display = 'block';
+            }
+        }
+        
+        function calculateCalories() {
+            var age = parseInt(document.getElementById('age').value);
+            var activity = parseFloat(document.getElementById('activity').value);
+            var extra = parseInt(document.getElementById('pregnancyStage').value);
+            
+            if (age && activity) {
+                // Fórmula simplificada para mujeres (Harris-Benedict)
+                var bmr = 655 + (9.6 * 60) + (1.8 * 160) - (4.7 * age); // Asumiendo 60kg y 160cm para ejemplo
+                var tdee = Math.round(bmr * activity) + extra;
+                
+                document.getElementById('calorieResult').textContent = 
+                    'Necesidades calóricas estimadas: ' + tdee + ' kcal/día';
+                document.getElementById('calculatorResult').style.display = 'block';
+            }
+        }
+        
+        function calculateNutrients() {
+            var foodGroup = document.getElementById('foodGroup').value;
+            var servings = parseFloat(document.getElementById('servings').value);
+            
+            if (servings) {
+                var nutrientData = {
+                    'folate': {name: 'Ácido fólico', unit: 'μg', amount: 50, rec: 400},
+                    'iron': {name: 'Hierro', unit: 'mg', amount: 2, rec: 18},
+                    'calcium': {name: 'Calcio', unit: 'mg', amount: 300, rec: 1000},
+                    'dha': {name: 'DHA', unit: 'mg', amount: 100, rec: 200}
+                };
+                
+                var nutrient = nutrientData[foodGroup];
+                var total = Math.round(servings * nutrient.amount);
+                var percentage = Math.round((total / nutrient.rec) * 100);
+                
+                document.getElementById('nutrientResult').textContent = 
+                    'Ingesta estimada de ' + nutrient.name + ': ' + total + nutrient.unit + '/día (' + percentage + '% de la recomendación)';
+                
+                var recommendation = '';
+                if (percentage < 70) recommendation = 'Considere aumentar el consumo de alimentos ricos en ' + nutrient.name;
+                else if (percentage > 130) recommendation = 'Su consumo parece adecuado';
+                else recommendation = 'Su consumo está cerca de lo recomendado';
+                
+                document.getElementById('nutrientRecommendation').textContent = recommendation;
+                document.getElementById('calculatorResult').style.display = 'block';
+            }
+        }
+
+    </script>
+</body>
+</html>
